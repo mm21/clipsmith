@@ -1,12 +1,15 @@
+from dataclasses import replace
 from typing import Any
 
 from pyprojkit import (
+    DocsWorkflowConfig,
     GitHubConfig,
     PreflightWorkflowConfig,
     ProjectConfig,
     PythonVersions,
     ReleaseWorkflowConfig,
     RequiresPython,
+    SphinxConfig,
     create_recommended_tools,
 )
 
@@ -63,7 +66,10 @@ config = ProjectConfig(
     description="Utility to work with video clips, especially suited for creating timelapses from dashcam footage",
     requires_python=RequiresPython((3, 12)),
     pinned_python=PythonVersions(3, (12, 14)),
-    tools=create_recommended_tools(),
+    tools=replace(
+        create_recommended_tools(),
+        sphinx=SphinxConfig.create_recommended(),
+    ),
     typed=True,
     python_version_file=True,
     uv_build_backend=True,
@@ -75,6 +81,7 @@ config = ProjectConfig(
         release_workflow=ReleaseWorkflowConfig(
             overrides={"jobs": {"release": {"steps": RELEASE_STEPS}}}
         ),
+        docs_workflow=DocsWorkflowConfig(),
     ),
     process_readme=True,
 )

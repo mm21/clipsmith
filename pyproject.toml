@@ -34,6 +34,7 @@ version = "0.2.2"
 clipsmith = "clipsmith.cli.main:run"
 
 [project.urls]
+Documentation = "https://mm21.github.io/clipsmith/"  # pyprojkit-managed
 homepage = "https://github.com/mm21/clipsmith"
 
 [dependency-groups]

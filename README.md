@@ -12,7 +12,12 @@ Utility to work with video clips, especially suited for creating timelapses from
 [![Coverage](./badges/cov.svg?dummy=8484744)]()
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Preflight](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-preflight.yml/badge.svg?branch=main)](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-preflight.yml)
-[![Release](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-release.yml/badge.svg)](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-release.yml) <!-- pyprojkit-badges-end -->
+[![Release](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-release.yml/badge.svg)](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-release.yml)
+[![Docs](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-docs.yml/badge.svg)](https://github.com/mm21/clipsmith/actions/workflows/pyprojkit-docs.yml) <!-- pyprojkit-badges-end -->
+
+<!-- pyprojkit-documentation-start -->
+View the full documentation here: <https://mm21.github.io/clipsmith/>
+<!-- pyprojkit-documentation-end -->
 
 <!-- pyprojkit-toc-start max=4 -->
 - [Overview](#overview)
@@ -30,8 +35,11 @@ Utility to work with video clips, especially suited for creating timelapses from
 
 ## Overview
 
+<!-- pyprojkit-include-start file="doc/_overview.md" -->
 This project leverages [FFmpeg](https://ffmpeg.org/) and [doit](https://pydoit.org/) to provide a user-friendly utility for working with video clips and orchestrating pipelines of video editing operations. Clips can be readily concatenated, trimmed, and/or rescaled in a single command. This is especially useful for working with dashcam footage wherein there are many short video files to manage.
+<!-- pyprojkit-include-end -->
 
+<!-- pyprojkit-include-start file="doc/guide/getting-started.md" level=2 -->
 ## Getting started
 
 First, ensure you have ffmpeg installed:
@@ -52,14 +60,15 @@ Then install using pip:
 ```bash
 pip install clipsmith
 ```
+<!-- pyprojkit-include-end -->
 
+<!-- pyprojkit-include-start file="doc/guide/cli.md" level=2 -->
 ## CLI
 
 ### Forging clips
 
 The command `clipsmith forge` is the entry point for creating new clips. Operations for concatenation, duration trimming, duration scaling, resolution scaling, and audio can be specified together in one command.
 
-<!-- pyprojkit-example-start test="test/test_examples.py::test_forge_help" show="stdout" -->
 ```text
 Usage: clipsmith forge [OPTIONS] {inputs}... {output}
 
@@ -96,7 +105,6 @@ Usage: clipsmith forge [OPTIONS] {inputs}... {output}
 │ --help                                                          Show this message and exit.      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
-<!-- pyprojkit-example-end -->
 
 #### Concatenating
 
@@ -155,14 +163,15 @@ clipsmith forge --res-target 480:270 input.mp4 output.mp4
 ### Input folder caching
 
 For input folders with many videos, the process of scanning and validating input files can be time-consuming. In such cases, pass `--cache` to cache video metadata per folder. In case of multiple or interrupted invocations, ClipSmith will use this cache to quickly begin its work.
+<!-- pyprojkit-include-end -->
 
+<!-- pyprojkit-include-start file="doc/guide/api.md" level=2 -->
 ## API
 
 ### Context
 
 The `Context` class provides the main interface for working with clips. It implements a task orchestration pattern using `doit`:
 
-<!-- pyprojkit-example-start test="test/test_examples.py::test_context" show="code" -->
 ```python
 from pathlib import Path
 
@@ -179,21 +188,17 @@ context.doit()
 
 print(f"Forged {clip.path}: {clip.duration:.0f} seconds")
 ```
-<!-- pyprojkit-example-end -->
 
 Output, given inputs which are 6 seconds each:
 
-<!-- pyprojkit-example-start test="test/test_examples.py::test_context" show="stdout" -->
 ```text
 Forged output.mp4: 12 seconds
 ```
-<!-- pyprojkit-example-end -->
 
 ### Clips
 
 Clips can be manipulated using operation parameters for duration and resolution. A clip can be "reforged" into another clip, with `doit` managing orchestration of `ffmpeg` invocations.
 
-<!-- pyprojkit-example-start test="test/test_examples.py::test_clips" show="code" -->
 ```python
 from pathlib import Path
 
@@ -259,15 +264,13 @@ for clip in (clip1, clip2, clip3, clip4):
     width, height = clip.resolution
     print(f"{clip.path}: {clip.duration:.0f} seconds, {width}x{height}")
 ```
-<!-- pyprojkit-example-end -->
 
 Output, given the same inputs:
 
-<!-- pyprojkit-example-start test="test/test_examples.py::test_clips" show="stdout" -->
 ```text
 output1.mp4: 4 seconds, 960x540
 output2.mp4: 6 seconds, 960x540
 output3.mp4: 12 seconds, 480x270
 output4.mp4: 4 seconds, 480x270
 ```
-<!-- pyprojkit-example-end -->
+<!-- pyprojkit-include-end -->
