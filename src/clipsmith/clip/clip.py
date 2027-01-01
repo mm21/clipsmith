@@ -62,7 +62,7 @@ class Clip(BaseVideo):
 
         Assumes all inputs are valid, if applicable.
         """
-        assert len(inputs), f"No input videos passed"
+        assert len(inputs), "No input videos passed"
         assert all(
             inputs[i].resolution == inputs[i - 1].resolution
             for i, _ in enumerate(inputs)
@@ -161,9 +161,10 @@ class Clip(BaseVideo):
         else:
             # multiple inputs, use temp file containing list of files
 
-            temp = tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False)
-            temp.writelines([f"file '{str(file)}'\n" for file in input_paths])
-            temp.close()
+            with tempfile.NamedTemporaryFile(
+                mode="w", suffix=".txt", delete=False
+            ) as temp:
+                temp.writelines([f"file '{str(file)}'\n" for file in input_paths])
 
             input_args = [
                 "-f",

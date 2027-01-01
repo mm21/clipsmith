@@ -130,7 +130,7 @@ def forge(
     try:
         context.doit()
     except ChildProcessError:
-        logging.error(f"Failed to run doit tasks")
+        logging.error("Failed to run doit tasks")
         sys.exit(1)
 
 

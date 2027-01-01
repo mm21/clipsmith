@@ -14,7 +14,7 @@ def get_ffprobe() -> str:
     return _get_command("ffprobe")
 
 
-@lru_cache()
+@lru_cache
 def _get_command(cmd: str) -> str:
     path = shutil.which(cmd)
     if path is None:

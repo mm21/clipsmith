@@ -233,7 +233,7 @@ def test_validate(context: Context, output_dir: Path):
 
     # try to access duration when not set yet
     with raises(ValueError):
-        clip.duration
+        _ = clip.duration
 
     # invoke error when invoking doit task (invalid filename)
     with raises(ChildProcessError):
