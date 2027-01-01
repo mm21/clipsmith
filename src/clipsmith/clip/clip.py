@@ -187,17 +187,16 @@ class Clip(BaseVideo):
         if time_scale or res_scale:
             # enable video filters (scaling, cropping, etc)
             codec_args = []
-            filter_args = ["-filter:v"]
+            filters = []
+            if time_scale:
+                filters.append(f"setpts={time_scale}*PTS")
+            if res_scale:
+                filters.append(f"scale={res_scale[0]}:{res_scale[1]}")
+            filter_args = ["-filter:v", ",".join(filters)]
         else:
             # use copy codec
             codec_args = ["-c", "copy"]
             filter_args = []
-
-        # time scaling
-        time_args = [f"setpts={time_scale}*PTS"] if time_scale else []
-
-        # resolution scaling
-        res_args = [f"scale={res_scale[0]}:{res_scale[1]}"] if res_scale else []
 
         # audio
         # TODO: properly handle audio scaling if time scaling enabled
@@ -218,8 +217,6 @@ class Clip(BaseVideo):
             + dur_args
             + codec_args
             + filter_args
-            + time_args
-            + res_args
             + audio_args
             + [self.__out_path]
         )
