@@ -188,6 +188,24 @@ def test_res_scale(context: Context, output_dir: Path):
     check(clip2)
 
 
+def test_time_res_scale(context: Context, output_dir: Path):
+    """
+    Rescale both time and resolution in the same operation.
+    """
+    input_video = get_inputs(1)[0]
+    operation = OperationParams(
+        duration_params=DurationParams(scale=2.0),
+        resolution_params=ResolutionParams(target=(480, 270)),
+        audio=False,
+    )
+
+    clip = context.forge(output_dir / "clip.mp4", input_video, operation)
+    context.doit()
+
+    assert clip.resolution == (480, 270)
+    check_clip(clip, input_video.duration * 2.0)
+
+
 def test_reforge(context: Context, output_dir: Path):
     """
     Reforge a forged clip.

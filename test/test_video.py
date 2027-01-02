@@ -2,6 +2,8 @@ import math
 import shutil
 from pathlib import Path
 
+from pytest import raises
+
 from clipsmith import OperationParams
 from clipsmith.context import Context, _normalize_inputs
 from clipsmith.profiles import GarminDashcamMini2
@@ -27,6 +29,12 @@ def test_invalid(samples_dir: Path):
     sample = RawVideo(samples_dir / "sample-invalid.mp4", profile=GarminDashcamMini2)
 
     assert not sample.valid
+
+    # metadata is not available
+    with raises(ValueError, match="Video has no resolution"):
+        _ = sample.resolution
+    with raises(ValueError, match="Video has no duration"):
+        _ = sample.duration
 
 
 def test_cache(context: Context, samples_dir: Path, input_dir: Path, output_dir: Path):

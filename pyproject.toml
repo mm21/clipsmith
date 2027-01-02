@@ -54,6 +54,7 @@ exclude_lines = [
 
 [tool.coverage.run]
 data_file = "__cache__/.coverage"  # pyprojkit-managed
+patch = ["subprocess"]
 
 [tool.docfmt]
 force-reflow = true  # pyprojkit-managed
