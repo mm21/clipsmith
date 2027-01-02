@@ -2,8 +2,8 @@
 Encapsulates a set of clips, along with task management functionality to create them.
 """
 
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from doit.cmd_base import Command, TaskLoader2
 from doit.doit_cmd import DoitMain

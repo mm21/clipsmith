@@ -3,12 +3,14 @@ import math
 import shutil
 from pathlib import Path
 
-from pytest import FixtureRequest, Parser, fixture
+from pytest import FixtureRequest, MonkeyPatch, Parser, fixture
 
 from clipsmith.clip.clip import Clip
 from clipsmith.context import Context
 from clipsmith.profiles import GarminDashcamMini2
 from clipsmith.video.raw import RawVideo
+
+pytest_plugins = ["pyprojkit.pytest"]
 
 TEST_ROOT = Path(__file__).parent
 SAMPLES_DIR = TEST_ROOT / "_samples" / "garmin-dashcam-mini2"
@@ -29,6 +31,16 @@ def pytest_addoption(parser: Parser):
         action="store_true",
         help="Place temp folders under test/__temp__ for manual inspection",
     )
+
+
+@fixture(autouse=True)
+def isolate_cwd(tmp_path: Path, monkeypatch: MonkeyPatch):
+    """
+    Run each test from its own temp folder, as `doit` writes its database to the current
+    folder: otherwise it'd be shared by test runs in parallel, e.g. for multiple Python
+    versions.
+    """
+    monkeypatch.chdir(tmp_path)
 
 
 @fixture
