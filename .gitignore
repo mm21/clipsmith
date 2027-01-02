@@ -6,3 +6,4 @@ __temp__
 .venv
 build
 dist
+doc/api
